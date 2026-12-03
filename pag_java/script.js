@@ -1,221 +1,343 @@
-// ============================================================================
-// FUNÇÕES DE CÁLCULO (Com parâmetros e retorno de valores)
-// ============================================================================
-
-/**
- * Calcula o preço final após aplicar o desconto.
- */
-function calcularPrecoComDesconto(precoOriginal, percentualDesconto) {
-    const valorDesconto = precoOriginal * (percentualDesconto / 100);
-    return precoOriginal - valorDesconto;
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
 }
 
-/**
- * Calcula o valor de cada parcela sem juros.
- */
-function calcularValorParcela(valorTotal, quantidadeParcelas) {
-    return valorTotal / quantidadeParcelas;
+body {
+    background-color: #f3f6fa;
+    color: #1e293b;
+    line-height: 1.5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
 }
 
-/**
- * Simula o crescimento do investimento mês a mês usando laço FOR.
- * Os aportes mensais ocorrem ao final de cada mês, após o rendimento.
- */
-function simularEvolucaoInvestimento(valorInicial, aporteMensal, taxaMensalPercentual, meses) {
-    let saldoAtual = valorInicial;
-    const taxaDecimal = taxaMensalPercentual / 100;
+.container {
+    width: 92%;
+    max-width: 1060px;
+    margin: 0 auto;
+}
 
-    for (let mes = 1; mes <= meses; mes++) {
-        const rendimentoMes = saldoAtual * taxaDecimal;
-        saldoAtual = saldoAtual + rendimentoMes + aporteMensal;
+.topo {
+    background-color: #ffffff;
+    border-bottom: 1px solid #e2e8f0;
+    padding: 1rem 0;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.topo-conteudo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+}
+
+.topo h1 {
+    font-size: 1.35rem;
+    color: #0f172a;
+}
+
+.menu-nav {
+    list-style: none;
+    display: flex;
+    gap: 1.25rem;
+}
+
+.menu-nav a {
+    text-decoration: none;
+    color: #475569;
+    font-weight: 600;
+}
+
+.menu-nav a:hover {
+    color: #2563eb;
+}
+
+main {
+    flex: 1;
+    padding: 2rem 0;
+}
+
+.apresentacao,
+.ferramenta-card,
+.sobre-box {
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    padding: 1.5rem;
+    box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.apresentacao {
+    margin-bottom: 2rem;
+}
+
+.apresentacao h2,
+.sobre-box h2 {
+    color: #0f172a;
+    margin-bottom: 0.5rem;
+}
+
+.apresentacao p,
+.sobre-box p {
+    color: #475569;
+}
+
+.atalhos-ferramentas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin-top: 1.1rem;
+}
+
+.chip {
+    text-decoration: none;
+    background-color: #eff6ff;
+    color: #1d4ed8;
+    border: 1px solid #bfdbfe;
+    padding: 0.35rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.chip:hover {
+    background-color: #dbeafe;
+}
+
+.ferramentas-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 1.75rem;
+}
+
+.ferramenta-topo {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid #f1f5f9;
+}
+
+.ferramenta-topo h2 {
+    font-size: 1.2rem;
+    color: #0f172a;
+}
+
+.voltar-link {
+    text-decoration: none;
+    font-size: 0.9rem;
+    color: #2563eb;
+    font-weight: 600;
+}
+
+.ferramenta-corpo {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.5rem;
+    align-items: start;
+}
+
+.divisor-controles {
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+}
+
+.form-ferramenta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+.campo {
+    display: flex;
+    flex-direction: column;
+    gap: 0.35rem;
+}
+
+.campo label {
+    font-size: 0.92rem;
+    font-weight: 600;
+    color: #334155;
+}
+
+.campo input {
+    padding: 0.65rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-size: 1rem;
+    color: #0f172a;
+}
+
+.campo input:focus {
+    outline: 2px solid #93c5fd;
+    border-color: #2563eb;
+}
+
+.btn-primario,
+.btn-secundario {
+    border: none;
+    border-radius: 8px;
+    padding: 0.75rem 1rem;
+    font-size: 0.98rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-primario {
+    background-color: #2563eb;
+    color: #ffffff;
+}
+
+.btn-primario:hover {
+    background-color: #1d4ed8;
+}
+
+.btn-secundario {
+    background-color: #e2e8f0;
+    color: #0f172a;
+}
+
+.btn-secundario:hover {
+    background-color: #cbd5e1;
+}
+
+.lista-despesas-box {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 0.9rem;
+}
+
+.lista-despesas-box h3 {
+    font-size: 0.95rem;
+    color: #334155;
+    margin-bottom: 0.6rem;
+}
+
+.lista-despesas {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.item-despesa {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 0.75rem;
+    background-color: #ffffff;
+    border: 1px solid #e2e8f0;
+    padding: 0.5rem 0.7rem;
+    border-radius: 6px;
+    font-size: 0.93rem;
+}
+
+.btn-remover {
+    background-color: #fee2e2;
+    color: #b91c1c;
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    padding: 0.25rem 0.55rem;
+    font-size: 0.82rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.btn-remover:hover {
+    background-color: #fecaca;
+}
+
+.lista-vazia,
+.placeholder-resultado {
+    color: #64748b;
+    font-size: 0.93rem;
+}
+
+.painel-resultado {
+    background-color: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 1.1rem;
+    min-height: 150px;
+}
+
+.resultado-sucesso h3 {
+    color: #15803d;
+    font-size: 1rem;
+    margin-bottom: 0.75rem;
+}
+
+.resultado-linha {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+    padding: 0.35rem 0;
+    border-bottom: 1px dashed #e2e8f0;
+    font-size: 0.95rem;
+}
+
+.resultado-destaque {
+    margin-top: 0.65rem;
+    padding-top: 0.65rem;
+    border-top: 2px solid #cbd5e1;
+    border-bottom: none;
+    font-weight: 700;
+    color: #1d4ed8;
+    font-size: 1.05rem;
+}
+
+.resultado-detalhes {
+    margin-top: 0.85rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid #e2e8f0;
+    font-size: 0.9rem;
+}
+
+.resultado-detalhes ul {
+    margin-top: 0.35rem;
+    padding-left: 1.15rem;
+    color: #334155;
+}
+
+.mensagem-erro {
+    background-color: #fef2f2;
+    border: 1px solid #fecaca;
+    color: #b91c1c;
+    padding: 0.75rem;
+    border-radius: 8px;
+    font-size: 0.92rem;
+    font-weight: 500;
+}
+
+.sobre-box {
+    margin-top: 2rem;
+}
+
+.rodape {
+    background-color: #e2e8f0;
+    color: #475569;
+    text-align: center;
+    padding: 1rem;
+    font-size: 0.9rem;
+}
+
+@media (max-width: 768px) {
+    .ferramenta-corpo {
+        grid-template-columns: 1fr;
     }
 
-    return saldoAtual;
-}
-
-/**
- * Calcula o valor individual na divisão de despesas.
- */
-function calcularValorPorPessoa(totalDespesas, quantidadePessoas) {
-    return totalDespesas / quantidadePessoas;
-}
-
-// ============================================================================
-// FUNÇÃO AUXILIAR DE FORMATAÇÃO
-// ============================================================================
-
-function formatarMoeda(valor) {
-    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-}
-
-// ============================================================================
-// CONTROLADORES DAS FERRAMENTAS (Entrada via prompt e saída via alert)
-// ============================================================================
-
-function executarCalculadoraDescontos() {
-    const precoOriginal = parseFloat(prompt("Calculadora de Descontos\nInforme o preço original do produto (R$):"));
-    const percentualDesconto = parseFloat(prompt("Informe o percentual de desconto (%):"));
-
-    if (isNaN(precoOriginal) || precoOriginal <= 0 || isNaN(percentualDesconto) || percentualDesconto < 0 || percentualDesconto > 100) {
-        alert("Erro: Informe um preço maior que zero e um desconto válido entre 0% e 100%.");
-        return;
+    .topo-conteudo {
+        flex-direction: column;
+        align-items: flex-start;
     }
-
-    const precoFinal = calcularPrecoComDesconto(precoOriginal, percentualDesconto);
-    const valorEconomizado = precoOriginal - precoFinal;
-
-    alert(
-        "=== Resultado: Calculadora de Descontos ===\n" +
-        `Preço original: ${formatarMoeda(precoOriginal)}\n` +
-        `Desconto aplicado: ${percentualDesconto.toFixed(2)}%\n` +
-        `Valor economizado: ${formatarMoeda(valorEconomizado)}\n` +
-        `Preço final: ${formatarMoeda(precoFinal)}`
-    );
-}
-
-function executarCalculadoraParcelas() {
-    const valorTotal = parseFloat(prompt("Calculadora de Parcelas\nInforme o valor total da compra (R$):"));
-    const quantidadeParcelas = parseInt(prompt("Informe a quantidade de parcelas (número inteiro):"), 10);
-
-    if (isNaN(valorTotal) || valorTotal <= 0) {
-        alert("Erro: O valor total da compra deve ser maior que zero.");
-        return;
-    }
-
-    if (isNaN(quantidadeParcelas) || quantidadeParcelas <= 0) {
-        alert("Erro: A quantidade de parcelas é inválida. Informe um número inteiro maior que zero.");
-        return;
-    }
-
-    const valorParcela = calcularValorParcela(valorTotal, quantidadeParcelas);
-
-    alert(
-        "=== Resultado: Calculadora de Parcelas ===\n" +
-        `Valor total da compra: ${formatarMoeda(valorTotal)}\n` +
-        `Parcelamento: ${quantidadeParcelas}x sem juros\n` +
-        `Valor de cada parcela: ${formatarMoeda(valorParcela)}`
-    );
-}
-
-function executarSimuladorInvestimentos() {
-    const valorInicial = parseFloat(prompt("Simulador de Investimentos\nInforme o valor inicial do investimento (R$):"));
-    const aporteMensal = parseFloat(prompt("Informe o valor do aporte mensal (R$):"));
-    const taxaMensal = parseFloat(prompt("Informe a taxa de rendimento mensal (%):"));
-    const meses = parseInt(prompt("Informe o período do investimento (em meses):"), 10);
-
-    if (
-        isNaN(valorInicial) || valorInicial < 0 ||
-        isNaN(aporteMensal) || aporteMensal < 0 ||
-        isNaN(taxaMensal) || taxaMensal < 0 ||
-        isNaN(meses) || meses <= 0
-    ) {
-        alert("Erro: Verifique os valores informados. Valores monetários e taxas não podem ser negativos, e o período deve ser de pelo menos 1 mês.");
-        return;
-    }
-
-    const saldoFinal = simularEvolucaoInvestimento(valorInicial, aporteMensal, taxaMensal, meses);
-    const totalInvestido = valorInicial + (aporteMensal * meses);
-    const rendimentoObtido = saldoFinal - totalInvestido;
-
-    alert(
-        "=== Resultado: Simulador de Investimentos ===\n" +
-        `Período: ${meses} meses (Taxa: ${taxaMensal.toFixed(2)}% a.m.)\n` +
-        `Total investido: ${formatarMoeda(totalInvestido)}\n` +
-        `Rendimento obtido: ${formatarMoeda(rendimentoObtido)}\n` +
-        `Saldo final acumulado: ${formatarMoeda(saldoFinal)}`
-    );
-}
-
-function executarDivisorDespesas() {
-    let totalDespesas = 0;
-    let valorInformado;
-    let contadorDespesas = 0;
-
-    do {
-        const entrada = prompt(
-            `Divisor de Despesas (Total parcial: ${formatarMoeda(totalDespesas)})\n` +
-            "Informe o valor da despesa (ou digite 0 para encerrar):"
-        );
-
-        // Caso o usuário clique em "Cancelar", encerra a operação
-        if (entrada === null) {
-            alert("Operação cancelada pelo usuário.");
-            return;
-        }
-
-        valorInformado = parseFloat(entrada);
-
-        if (isNaN(valorInformado) || valorInformado < 0) {
-            alert("Valor inválido! Informe um número positivo ou 0 para finalizar.");
-        } else if (valorInformado > 0) {
-            totalDespesas += valorInformado;
-            contadorDespesas++;
-        }
-    } while (valorInformado !== 0);
-
-    if (totalDespesas === 0) {
-        alert("Nenhuma despesa foi registrada para divisão.");
-        return;
-    }
-
-    const quantidadePessoas = parseInt(prompt(`Total acumulado em ${contadorDespesas} despesa(s): ${formatarMoeda(totalDespesas)}\nInforme a quantidade de pessoas para dividir:`), 10);
-
-    if (isNaN(quantidadePessoas) || quantidadePessoas <= 0) {
-        alert("Erro: A quantidade de pessoas deve ser um número inteiro maior que zero.");
-        return;
-    }
-
-    const valorPorPessoa = calcularValorPorPessoa(totalDespesas, quantidadePessoas);
-
-    alert(
-        "=== Resultado: Divisor de Despesas ===\n" +
-        `Total das despesas: ${formatarMoeda(totalDespesas)}\n` +
-        `Quantidade de pessoas: ${quantidadePessoas}\n` +
-        `Valor por pessoa: ${formatarMoeda(valorPorPessoa)}`
-    );
-}
-
-// ============================================================================
-// MENU PRINCIPAL (Estrutura SWITCH)
-// ============================================================================
-
-function iniciarSistema() {
-    let opcao;
-
-    do {
-        opcao = prompt(
-            "=== CENTRAL DE UTILIDADES ===\n" +
-            "Escolha uma ferramenta digitando o número correspondente:\n\n" +
-            "1 - Calculadora de Descontos\n" +
-            "2 - Calculadora de Parcelas\n" +
-            "3 - Simulador de Investimentos\n" +
-            "4 - Divisor de Despesas\n" +
-            "0 - Sair"
-        );
-
-        if (opcao === null) {
-            break;
-        }
-
-        switch (opcao.trim()) {
-            case "1":
-                executarCalculadoraDescontos();
-                break;
-            case "2":
-                executarCalculadoraParcelas();
-                break;
-            case "3":
-                executarSimuladorInvestimentos();
-                break;
-            case "4":
-                executarDivisorDespesas();
-                break;
-            case "0":
-                alert("Encerrando a Central de Utilidades. Até logo!");
-                break;
-            default:
-                alert("Opção inválida! Por favor, escolha uma opção entre 0 e 4.");
-                break;
-        }
-    } while (opcao !== "0");
 }
