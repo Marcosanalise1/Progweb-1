@@ -1,1 +1,63 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Central de Utilidades</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <div class="container">
+            <h1>Central de Utilidades</h1>
+            <nav>
+                <ul>
+                    <li><a href="#">Início</a></li>
+                    <li><a href="#ferramentas">Ferramentas</a></li>
+                    <li><a href="#sobre">Sobre</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
 
+    <main class="container">
+        <section class="apresentacao">
+            <h2>Bem-vindo à Central de Utilidades</h2>
+            <p>
+                Uma coleção prática de ferramentas desenvolvidas para simplificar cálculos e 
+                resolver situações comuns do cotidiano, como descontos, parcelamentos, 
+                simulação de investimentos e divisão de despesas.
+            </p>
+            <button id="btn-iniciar" onclick="iniciarSistema()">Abrir Menu de Ferramentas</button>
+        </section>
+
+        <section id="ferramentas" class="grid-ferramentas">
+            <article class="card">
+                <h3>Calculadora de Descontos</h3>
+                <p>Descubra o valor economizado e o preço final de um produto após o desconto.</p>
+            </article>
+
+            <article class="card">
+                <h3>Calculadora de Parcelas</h3>
+                <p>Calcule o valor exato de cada parcela em compras sem juros.</p>
+            </article>
+
+            <article class="card">
+                <h3>Simulador de Investimentos</h3>
+                <p>Projete a evolução do seu patrimônio com aportes mensais e juros compostos.</p>
+            </article>
+
+            <article class="card">
+                <h3>Divisor de Despesas</h3>
+                <p>Some gastos compartilhados e divida o valor igualmente entre os participantes.</p>
+            </article>
+        </section>
+    </main>
+
+    <footer>
+        <p>&copy; 2026 – Central de Utilidades</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
