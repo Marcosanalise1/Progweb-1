@@ -19,20 +19,51 @@ function simularEvolucaoInvestimento(valorInicial, aporteMensal, taxaMensalPerce
     return saldoAtual;
 }
 
+function criarDespesa(descricao, valor) {
+    return {
+        descricao: descricao.trim(),
+        valor: Number(valor)
+    };
+}
+
+function calcularTotalDespesas(listaDespesas) {
+    let total = 0;
+
+    for (let i = 0; i < listaDespesas.length; i++) {
+        total += listaDespesas[i].valor;
+    }
+
+    return total;
+}
+
 function calcularValorPorPessoa(totalDespesas, quantidadePessoas) {
     return totalDespesas / quantidadePessoas;
 }
 
+function formatarDetalhamentoDespesas(listaDespesas) {
+    let linhas = "";
+
+    for (let i = 0; i < listaDespesas.length; i++) {
+        const item = listaDespesas[i];
+        linhas += `${i + 1}. ${item.descricao}: ${formatarMoeda(item.valor)}\n`;
+    }
+
+    return linhas.trim();
+}
+
 function formatarMoeda(valor) {
-    return valor.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+    return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
 }
 
 function executarCalculadoraDescontos() {
     const precoOriginal = parseFloat(prompt("Calculadora de Descontos\nInforme o preço original do produto (R$):"));
     const percentualDesconto = parseFloat(prompt("Informe o percentual de desconto (%):"));
 
-    if (isNaN(precoOriginal) || precoOriginal <= 0 || isNaN(percentualDesconto) || percentualDesconto < 0 || percentualDesconto > 100) {
-        alert("Erro: Informe um preço maior que zero e um desconto válido entre 0% e 100%.");
+    if (
+        isNaN(precoOriginal) || precoOriginal <= 0 ||
+        isNaN(percentualDesconto) || percentualDesconto < 0 || percentualDesconto > 100
+    ) {
+        alert("Erro: informe um preço maior que zero e um percentual entre 0% e 100%.");
         return;
     }
 
@@ -42,7 +73,7 @@ function executarCalculadoraDescontos() {
     alert(
         "=== Resultado: Calculadora de Descontos ===\n" +
         `Preço original: ${formatarMoeda(precoOriginal)}\n` +
-        `Desconto aplicado: ${percentualDesconto.toFixed(2)}%\n` +
+        `Desconto: ${percentualDesconto.toFixed(2)}%\n` +
         `Valor economizado: ${formatarMoeda(valorEconomizado)}\n` +
         `Preço final: ${formatarMoeda(precoFinal)}`
     );
@@ -50,15 +81,15 @@ function executarCalculadoraDescontos() {
 
 function executarCalculadoraParcelas() {
     const valorTotal = parseFloat(prompt("Calculadora de Parcelas\nInforme o valor total da compra (R$):"));
-    const quantidadeParcelas = parseInt(prompt("Informe a quantidade de parcelas (número inteiro):"), 10);
+    const quantidadeParcelas = parseInt(prompt("Informe a quantidade de parcelas:"), 10);
 
     if (isNaN(valorTotal) || valorTotal <= 0) {
-        alert("Erro: O valor total da compra deve ser maior que zero.");
+        alert("Erro: o valor total da compra deve ser maior que zero.");
         return;
     }
 
     if (isNaN(quantidadeParcelas) || quantidadeParcelas <= 0) {
-        alert("Erro: A quantidade de parcelas é inválida. Informe um número inteiro maior que zero.");
+        alert("Erro: a quantidade de parcelas deve ser um número inteiro maior que zero.");
         return;
     }
 
@@ -66,17 +97,17 @@ function executarCalculadoraParcelas() {
 
     alert(
         "=== Resultado: Calculadora de Parcelas ===\n" +
-        `Valor total da compra: ${formatarMoeda(valorTotal)}\n` +
+        `Valor total: ${formatarMoeda(valorTotal)}\n` +
         `Parcelamento: ${quantidadeParcelas}x sem juros\n` +
         `Valor de cada parcela: ${formatarMoeda(valorParcela)}`
     );
 }
 
 function executarSimuladorInvestimentos() {
-    const valorInicial = parseFloat(prompt("Simulador de Investimentos\nInforme o valor inicial do investimento (R$):"));
-    const aporteMensal = parseFloat(prompt("Informe o valor do aporte mensal (R$):"));
+    const valorInicial = parseFloat(prompt("Simulador de Investimentos\nInforme o valor inicial (R$):"));
+    const aporteMensal = parseFloat(prompt("Informe o aporte mensal (R$):"));
     const taxaMensal = parseFloat(prompt("Informe a taxa de rendimento mensal (%):"));
-    const meses = parseInt(prompt("Informe o período do investimento (em meses):"), 10);
+    const meses = parseInt(prompt("Informe o período em meses:"), 10);
 
     if (
         isNaN(valorInicial) || valorInicial < 0 ||
@@ -84,7 +115,7 @@ function executarSimuladorInvestimentos() {
         isNaN(taxaMensal) || taxaMensal < 0 ||
         isNaN(meses) || meses <= 0
     ) {
-        alert("Erro: Verifique os valores informados. Valores monetários e taxas não podem ser negativos, e o período deve ser de pelo menos 1 mês.");
+        alert("Erro: verifique os dados informados. Valores e taxas não podem ser negativos, e os meses devem ser maiores que zero.");
         return;
     }
 
@@ -94,58 +125,57 @@ function executarSimuladorInvestimentos() {
 
     alert(
         "=== Resultado: Simulador de Investimentos ===\n" +
-        `Período: ${meses} meses (Taxa: ${taxaMensal.toFixed(2)}% a.m.)\n` +
+        `Período: ${meses} meses (${taxaMensal.toFixed(2)}% ao mês)\n` +
         `Total investido: ${formatarMoeda(totalInvestido)}\n` +
         `Rendimento obtido: ${formatarMoeda(rendimentoObtido)}\n` +
-        `Saldo final acumulado: ${formatarMoeda(saldoFinal)}`
+        `Saldo final: ${formatarMoeda(saldoFinal)}`
     );
 }
 
 function executarDivisorDespesas() {
-    let totalDespesas = 0;
-    let valorInformado;
-    let contadorDespesas = 0;
+    const despesas = [];
+    let continuar = true;
 
     do {
-        const entrada = prompt(
-            `Divisor de Despesas (Total parcial: ${formatarMoeda(totalDespesas)})\n` +
-            "Informe o valor da despesa (ou digite 0 para encerrar):"
-        );
+        const descricao = prompt("Divisor de Despesas\nInforme a descrição da despesa (ex.: Mercado, Uber) ou deixe vazio / clique Cancelar para encerrar:");
 
-        if (entrada === null) {
-            alert("Operação cancelada pelo usuário.");
-            return;
+        if (descricao === null || descricao.trim() === "") {
+            continuar = false;
+        } else {
+            const entradaValor = prompt(`Informe o valor de "${descricao.trim()}" (R$):`);
+            const valor = parseFloat(entradaValor);
+
+            if (isNaN(valor) || valor <= 0) {
+                alert("Valor inválido! Informe um valor numérico maior que zero.");
+            } else {
+                despesas.push(criarDespesa(descricao, valor));
+                alert(`Despesa "${descricao.trim()}" (${formatarMoeda(valor)}) adicionada.`);
+            }
         }
+    } while (continuar);
 
-        valorInformado = parseFloat(entrada);
-
-        if (isNaN(valorInformado) || valorInformado < 0) {
-            alert("Valor inválido! Informe um número positivo ou 0 para finalizar.");
-        } else if (valorInformado > 0) {
-            totalDespesas += valorInformado;
-            contadorDespesas++;
-        }
-    } while (valorInformado !== 0);
-
-    if (totalDespesas === 0) {
-        alert("Nenhuma despesa foi registrada para divisão.");
+    if (despesas.length === 0) {
+        alert("Nenhuma despesa foi cadastrada.");
         return;
     }
 
-    const quantidadePessoas = parseInt(prompt(`Total acumulado em ${contadorDespesas} despesa(s): ${formatarMoeda(totalDespesas)}\nInforme a quantidade de pessoas para dividir:`), 10);
+    const quantidadePessoas = parseInt(prompt("Informe a quantidade de pessoas que participarão da divisão:"), 10);
 
     if (isNaN(quantidadePessoas) || quantidadePessoas <= 0) {
-        alert("Erro: A quantidade de pessoas deve ser um número inteiro maior que zero.");
+        alert("Erro: a quantidade de pessoas deve ser um número inteiro maior que zero.");
         return;
     }
 
+    const totalDespesas = calcularTotalDespesas(despesas);
     const valorPorPessoa = calcularValorPorPessoa(totalDespesas, quantidadePessoas);
+    const detalhamento = formatarDetalhamentoDespesas(despesas);
 
     alert(
         "=== Resultado: Divisor de Despesas ===\n" +
         `Total das despesas: ${formatarMoeda(totalDespesas)}\n` +
         `Quantidade de pessoas: ${quantidadePessoas}\n` +
-        `Valor por pessoa: ${formatarMoeda(valorPorPessoa)}`
+        `Valor por pessoa: ${formatarMoeda(valorPorPessoa)}\n\n` +
+        `Detalhamento das despesas:\n${detalhamento}`
     );
 }
 
@@ -155,7 +185,7 @@ function iniciarSistema() {
     do {
         opcao = prompt(
             "=== CENTRAL DE UTILIDADES ===\n" +
-            "Escolha uma ferramenta digitando o número correspondente:\n\n" +
+            "Escolha uma opção:\n\n" +
             "1 - Calculadora de Descontos\n" +
             "2 - Calculadora de Parcelas\n" +
             "3 - Simulador de Investimentos\n" +
@@ -181,10 +211,10 @@ function iniciarSistema() {
                 executarDivisorDespesas();
                 break;
             case "0":
-                alert("Encerrando a Central de Utilidades. Até logo!");
+                alert("Saindo da Central de Utilidades.");
                 break;
             default:
-                alert("Opção inválida! Por favor, escolha uma opção entre 0 e 4.");
+                alert("Opção inválida! Escolha um número de 0 a 4.");
                 break;
         }
     } while (opcao !== "0");
