@@ -1,4 +1,4 @@
-// Etapa 1 - Fundamentos de JavaScript (prompt e alert)
+// Etapa 2 - Arrays e Objetos no Divisor de Despesas (prompt e alert)
 
 function lerNumeroPositivo(mensagem, permitirZero = false) {
   const texto = prompt(mensagem);
@@ -82,7 +82,7 @@ function executarCalculadoraParcelas() {
   );
 }
 
-// c) Simulador de investimentos (uso obrigatório de for)
+// c) Simulador de investimentos
 function simularInvestimento(valorInicial, aporteMensal, taxaMensalPct, meses) {
   let saldo = valorInicial;
   const taxaDecimal = taxaMensalPct / 100;
@@ -145,39 +145,66 @@ function executarSimuladorInvestimentos() {
   );
 }
 
-// d) Divisor de despesas (uso obrigatório de do...while)
+// d) Divisor de despesas evoluído com Array e Objetos
+function somarDespesas(listaDespesas) {
+  let total = 0;
+  for (let i = 0; i < listaDespesas.length; i++) {
+    total += listaDespesas[i].valor;
+  }
+  return total;
+}
+
 function calcularValorPorPessoa(totalDespesas, quantidadePessoas) {
   return totalDespesas / quantidadePessoas;
 }
 
 function executarDivisorDespesas() {
-  let totalDespesas = 0;
-  let valorInformado;
+  const despesas = [];
+  let continuar = true;
 
   do {
-    const entrada = prompt("Informe o valor de uma despesa (R$) ou 0 para encerrar:");
-    if (entrada === null) {
-      alert("Operação cancelada.");
+    const descricao = prompt("Informe a descrição da despesa (ex.: Almoço, Combustível):");
+    if (descricao === null) {
+      alert("Cadastro de despesas interrompido.");
       return;
     }
 
-    const entradaLimpa = entrada.trim().replace(",", ".");
-    valorInformado = entradaLimpa === "" ? NaN : Number(entradaLimpa);
-
-    if (Number.isNaN(valorInformado) || valorInformado < 0) {
-      alert("Valor inválido! Digite um número maior ou igual a zero.");
-      valorInformado = -1;
-    } else if (valorInformado > 0) {
-      totalDespesas += valorInformado;
+    const descricaoLimpa = descricao.trim();
+    if (descricaoLimpa === "") {
+      alert("A descrição não pode ficar vazia.");
+      continue;
     }
-  } while (valorInformado !== 0);
 
-  if (totalDespesas === 0) {
-    alert("Nenhuma despesa maior que zero foi informada.");
+    const valorTexto = prompt(`Informe o valor de "${descricaoLimpa}" (R$):`);
+    if (valorTexto === null) {
+      alert("Cadastro de despesas interrompido.");
+      return;
+    }
+
+    const valorLimpo = valorTexto.trim().replace(",", ".");
+    const valor = valorLimpo === "" ? NaN : Number(valorLimpo);
+    if (Number.isNaN(valor) || valor <= 0) {
+      alert("Valor inválido. Informe um valor numérico maior que zero.");
+      continue;
+    }
+
+    despesas.push({
+      descricao: descricaoLimpa,
+      valor: valor
+    });
+
+    const resposta = prompt("Deseja adicionar outra despesa? (S/N):");
+    if (resposta === null || resposta.trim().toUpperCase() !== "S") {
+      continuar = false;
+    }
+  } while (continuar);
+
+  if (despesas.length === 0) {
+    alert("Nenhuma despesa cadastrada.");
     return;
   }
 
-  const pessoasTexto = prompt("Informe a quantidade de pessoas para dividir a conta:");
+  const pessoasTexto = prompt("Informe a quantidade de pessoas que participarão da divisão:");
   if (pessoasTexto === null) return;
   const pessoasLimpo = pessoasTexto.trim();
   const quantidadePessoas = pessoasLimpo === "" ? NaN : Number(pessoasLimpo);
@@ -187,13 +214,21 @@ function executarDivisorDespesas() {
     return;
   }
 
+  const totalDespesas = somarDespesas(despesas);
   const valorPorPessoa = calcularValorPorPessoa(totalDespesas, quantidadePessoas);
 
+  let detalhamento = "";
+  for (let i = 0; i < despesas.length; i++) {
+    detalhamento += `- ${despesas[i].descricao}: R$ ${despesas[i].valor.toFixed(2)}\n`;
+  }
+
   alert(
-    "=== Divisor de Despesas ===\n" +
+    "=== Divisor de Despesas (Detalhado) ===\n" +
     `Total das despesas: R$ ${totalDespesas.toFixed(2)}\n` +
     `Quantidade de pessoas: ${quantidadePessoas}\n` +
-    `Valor por pessoa: R$ ${valorPorPessoa.toFixed(2)}`
+    `Valor por pessoa: R$ ${valorPorPessoa.toFixed(2)}\n\n` +
+    "Detalhamento das despesas:\n" +
+    detalhamento
   );
 }
 
