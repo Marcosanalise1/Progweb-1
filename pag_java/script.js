@@ -1,95 +1,37 @@
-// Etapa 2 - Arrays e Objetos no Divisor de Despesas (prompt e alert)
+// Etapa 3 - DOM, Eventos, Formulários, Arrays e Objetos
 
-function lerNumeroPositivo(mensagem, permitirZero = false) {
-  const texto = prompt(mensagem);
-  if (texto === null) return null;
+const despesas = [];
 
-  const limpo = texto.trim().replace(",", ".");
-  if (limpo === "") return NaN;
-
-  const valor = Number(limpo);
-  if (Number.isNaN(valor)) return NaN;
-  if (permitirZero ? valor < 0 : valor <= 0) return NaN;
-  return valor;
+function formatarMoeda(valor) {
+  return valor.toLocaleString("pt-BR", {
+    style: "currency",
+    currency: "BRL"
+  });
 }
 
-// a) Calculadora de descontos
+function lerCampoNumerico(idCampo) {
+  const texto = document.getElementById(idCampo).value.trim();
+  if (texto === "") return NaN;
+  return Number(texto);
+}
+
+// Funções de cálculo reutilizadas
 function calcularPrecoFinal(precoOriginal, percentualDesconto) {
-  const valorDesconto = (precoOriginal * percentualDesconto) / 100;
-  return precoOriginal - valorDesconto;
+  const desconto = (precoOriginal * percentualDesconto) / 100;
+  return precoOriginal - desconto;
 }
 
-function executarCalculadoraDescontos() {
-  const precoOriginal = lerNumeroPositivo("Informe o preço original do produto (R$):", false);
-  if (precoOriginal === null) return;
-  if (Number.isNaN(precoOriginal)) {
-    alert("Preço original inválido. Informe um número maior que zero.");
-    return;
-  }
-
-  const descontoTexto = prompt("Informe o percentual de desconto (%):");
-  if (descontoTexto === null) return;
-  const descontoLimpo = descontoTexto.trim().replace(",", ".");
-  const percentualDesconto = descontoLimpo === "" ? NaN : Number(descontoLimpo);
-
-  if (Number.isNaN(percentualDesconto) || percentualDesconto < 0 || percentualDesconto > 100) {
-    alert("Percentual de desconto inválido. Informe um valor entre 0 e 100.");
-    return;
-  }
-
-  const precoFinal = calcularPrecoFinal(precoOriginal, percentualDesconto);
-  const valorEconomizado = precoOriginal - precoFinal;
-
-  alert(
-    "=== Calculadora de Descontos ===\n" +
-    `Preço original: R$ ${precoOriginal.toFixed(2)}\n` +
-    `Percentual de desconto: ${percentualDesconto.toFixed(2)}%\n` +
-    `Valor economizado: R$ ${valorEconomizado.toFixed(2)}\n` +
-    `Preço final: R$ ${precoFinal.toFixed(2)}`
-  );
-}
-
-// b) Calculadora de parcelas (sem juros)
 function calcularValorParcela(valorTotal, quantidadeParcelas) {
   return valorTotal / quantidadeParcelas;
 }
 
-function executarCalculadoraParcelas() {
-  const valorTotal = lerNumeroPositivo("Informe o valor total da compra (R$):", false);
-  if (valorTotal === null) return;
-  if (Number.isNaN(valorTotal)) {
-    alert("Valor total inválido. Informe um número maior que zero.");
-    return;
-  }
-
-  const parcelasTexto = prompt("Informe a quantidade de parcelas (número inteiro >= 1):");
-  if (parcelasTexto === null) return;
-  const parcelasLimpo = parcelasTexto.trim();
-  const quantidadeParcelas = parcelasLimpo === "" ? NaN : Number(parcelasLimpo);
-
-  if (!Number.isInteger(quantidadeParcelas) || quantidadeParcelas < 1) {
-    alert("Quantidade de parcelas inválida. Informe um número inteiro maior ou igual a 1.");
-    return;
-  }
-
-  const valorParcela = calcularValorParcela(valorTotal, quantidadeParcelas);
-
-  alert(
-    "=== Calculadora de Parcelas (Sem Juros) ===\n" +
-    `Valor total: R$ ${valorTotal.toFixed(2)}\n` +
-    `Quantidade de parcelas: ${quantidadeParcelas}x\n` +
-    `Valor de cada parcela: R$ ${valorParcela.toFixed(2)}`
-  );
-}
-
-// c) Simulador de investimentos
 function simularInvestimento(valorInicial, aporteMensal, taxaMensalPct, meses) {
   let saldo = valorInicial;
   const taxaDecimal = taxaMensalPct / 100;
 
   for (let mes = 1; mes <= meses; mes++) {
-    saldo = saldo + saldo * taxaDecimal;
-    saldo = saldo + aporteMensal;
+    saldo += saldo * taxaDecimal;
+    saldo += aporteMensal;
   }
 
   const totalInvestido = valorInicial + aporteMensal * meses;
@@ -102,50 +44,6 @@ function simularInvestimento(valorInicial, aporteMensal, taxaMensalPct, meses) {
   };
 }
 
-function executarSimuladorInvestimentos() {
-  const valorInicial = lerNumeroPositivo("Informe o valor inicial do investimento (R$):", true);
-  if (valorInicial === null) return;
-  if (Number.isNaN(valorInicial)) {
-    alert("Valor inicial inválido.");
-    return;
-  }
-
-  const aporteMensal = lerNumeroPositivo("Informe o valor do aporte mensal (R$):", true);
-  if (aporteMensal === null) return;
-  if (Number.isNaN(aporteMensal)) {
-    alert("Aporte mensal inválido.");
-    return;
-  }
-
-  const taxaTexto = prompt("Informe a taxa de rendimento mensal (%):");
-  if (taxaTexto === null) return;
-  const taxaLimpa = taxaTexto.trim().replace(",", ".");
-  const taxaMensalPct = taxaLimpa === "" ? NaN : Number(taxaLimpa);
-  if (Number.isNaN(taxaMensalPct) || taxaMensalPct < 0) {
-    alert("Taxa de rendimento inválida.");
-    return;
-  }
-
-  const mesesTexto = prompt("Informe o período em meses (inteiro >= 1):");
-  if (mesesTexto === null) return;
-  const mesesLimpo = mesesTexto.trim();
-  const meses = mesesLimpo === "" ? NaN : Number(mesesLimpo);
-  if (!Number.isInteger(meses) || meses < 1) {
-    alert("Período inválido. Informe um número inteiro de meses >= 1.");
-    return;
-  }
-
-  const resultado = simularInvestimento(valorInicial, aporteMensal, taxaMensalPct, meses);
-
-  alert(
-    "=== Simulador de Investimentos ===\n" +
-    `Saldo final: R$ ${resultado.saldoFinal.toFixed(2)}\n` +
-    `Total investido: R$ ${resultado.totalInvestido.toFixed(2)}\n` +
-    `Rendimento obtido: R$ ${resultado.rendimentoObtido.toFixed(2)}`
-  );
-}
-
-// d) Divisor de despesas evoluído com Array e Objetos
 function somarDespesas(listaDespesas) {
   let total = 0;
   for (let i = 0; i < listaDespesas.length; i++) {
@@ -158,112 +56,268 @@ function calcularValorPorPessoa(totalDespesas, quantidadePessoas) {
   return totalDespesas / quantidadePessoas;
 }
 
-function executarDivisorDespesas() {
-  const despesas = [];
-  let continuar = true;
+// Navegação entre vistas
+const secaoInicio = document.getElementById("secao-inicio");
+const secaoFerramentas = document.getElementById("secao-ferramentas");
+const secaoSobre = document.getElementById("secao-sobre");
+const paineisFerramentas = document.querySelectorAll(".ferramenta-painel");
+const linksNav = document.querySelectorAll("[data-navegar]");
+const botoesAbrirFerramenta = document.querySelectorAll("[data-abrir-ferramenta]");
+const btnVoltar = document.getElementById("btn-voltar");
 
-  do {
-    const descricao = prompt("Informe a descrição da despesa (ex.: Almoço, Combustível):");
-    if (descricao === null) {
-      alert("Cadastro de despesas interrompido.");
-      return;
+function mostrarSecaoPrincipal(alvo) {
+  secaoInicio.classList.toggle("secao-oculta", alvo !== "inicio");
+  secaoFerramentas.classList.toggle("secao-oculta", alvo !== "ferramentas");
+  secaoSobre.classList.toggle("secao-oculta", alvo !== "sobre");
+
+  linksNav.forEach((link) => {
+    if (link.classList.contains("nav-link")) {
+      link.classList.toggle("ativo", link.dataset.navegar === alvo);
     }
+  });
+}
 
-    const descricaoLimpa = descricao.trim();
-    if (descricaoLimpa === "") {
-      alert("A descrição não pode ficar vazia.");
-      continue;
+function abrirFerramenta(nomeFerramenta) {
+  mostrarSecaoPrincipal("ferramentas");
+  paineisFerramentas.forEach((painel) => {
+    painel.classList.toggle("secao-oculta", painel.id !== `ferramenta-${nomeFerramenta}`);
+  });
+}
+
+linksNav.forEach((link) => {
+  link.addEventListener("click", (evento) => {
+    evento.preventDefault();
+    const destino = link.dataset.navegar;
+    if (destino === "ferramentas") {
+      mostrarSecaoPrincipal("inicio");
+      document.getElementById("ferramentas").scrollIntoView({ behavior: "smooth" });
+    } else {
+      mostrarSecaoPrincipal(destino);
     }
+  });
+});
 
-    const valorTexto = prompt(`Informe o valor de "${descricaoLimpa}" (R$):`);
-    if (valorTexto === null) {
-      alert("Cadastro de despesas interrompido.");
-      return;
-    }
+botoesAbrirFerramenta.forEach((botao) => {
+  botao.addEventListener("click", () => {
+    abrirFerramenta(botao.dataset.abrirFerramenta);
+  });
+});
 
-    const valorLimpo = valorTexto.trim().replace(",", ".");
-    const valor = valorLimpo === "" ? NaN : Number(valorLimpo);
-    if (Number.isNaN(valor) || valor <= 0) {
-      alert("Valor inválido. Informe um valor numérico maior que zero.");
-      continue;
-    }
+btnVoltar.addEventListener("click", () => {
+  mostrarSecaoPrincipal("inicio");
+});
 
-    despesas.push({
-      descricao: descricaoLimpa,
-      valor: valor
-    });
+// a) Formulário de Descontos
+const formDescontos = document.getElementById("form-descontos");
+const erroDescontos = document.getElementById("erro-descontos");
 
-    const resposta = prompt("Deseja adicionar outra despesa? (S/N):");
-    if (resposta === null || resposta.trim().toUpperCase() !== "S") {
-      continuar = false;
-    }
-  } while (continuar);
+formDescontos.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  erroDescontos.textContent = "";
+
+  const precoOriginal = lerCampoNumerico("preco-original");
+  const percentualDesconto = lerCampoNumerico("percentual-desconto");
+
+  if (Number.isNaN(precoOriginal) || precoOriginal <= 0) {
+    erroDescontos.textContent = "Informe um preço original maior que zero.";
+    return;
+  }
+
+  if (Number.isNaN(percentualDesconto) || percentualDesconto < 0 || percentualDesconto > 100) {
+    erroDescontos.textContent = "Informe um percentual de desconto entre 0% e 100%.";
+    return;
+  }
+
+  const precoFinal = calcularPrecoFinal(precoOriginal, percentualDesconto);
+  const valorEconomizado = precoOriginal - precoFinal;
+
+  document.getElementById("res-preco-original").textContent = formatarMoeda(precoOriginal);
+  document.getElementById("res-label-desconto").textContent = `Desconto (${percentualDesconto}%):`;
+  document.getElementById("res-valor-desconto").textContent = formatarMoeda(valorEconomizado);
+  document.getElementById("res-preco-final").textContent = formatarMoeda(precoFinal);
+});
+
+// b) Formulário de Parcelas
+const formParcelas = document.getElementById("form-parcelas");
+const erroParcelas = document.getElementById("erro-parcelas");
+
+formParcelas.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  erroParcelas.textContent = "";
+
+  const valorTotal = lerCampoNumerico("valor-compra");
+  const quantidadeParcelas = lerCampoNumerico("quantidade-parcelas");
+
+  if (Number.isNaN(valorTotal) || valorTotal <= 0) {
+    erroParcelas.textContent = "Informe um valor total da compra maior que zero.";
+    return;
+  }
+
+  if (!Number.isInteger(quantidadeParcelas) || quantidadeParcelas < 1) {
+    erroParcelas.textContent = "Quantidade de parcelas inválida. Informe um inteiro a partir de 1.";
+    return;
+  }
+
+  const valorParcela = calcularValorParcela(valorTotal, quantidadeParcelas);
+
+  document.getElementById("res-valor-total-parcelas").textContent = formatarMoeda(valorTotal);
+  document.getElementById("res-qtd-parcelas").textContent = String(quantidadeParcelas);
+  document.getElementById("res-valor-parcela").textContent = formatarMoeda(valorParcela);
+});
+
+// c) Formulário de Investimentos
+const formInvestimentos = document.getElementById("form-investimentos");
+const erroInvestimentos = document.getElementById("erro-investimentos");
+
+formInvestimentos.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  erroInvestimentos.textContent = "";
+
+  const investimentoInicial = lerCampoNumerico("investimento-inicial");
+  const aporteMensal = lerCampoNumerico("aporte-mensal");
+  const taxaMensal = lerCampoNumerico("taxa-mensal");
+  const periodoMeses = lerCampoNumerico("periodo-meses");
+
+  if (Number.isNaN(investimentoInicial) || investimentoInicial < 0) {
+    erroInvestimentos.textContent = "Informe um investimento inicial válido (maior ou igual a zero).";
+    return;
+  }
+  if (Number.isNaN(aporteMensal) || aporteMensal < 0) {
+    erroInvestimentos.textContent = "Informe um aporte mensal válido (maior ou igual a zero).";
+    return;
+  }
+  if (Number.isNaN(taxaMensal) || taxaMensal < 0) {
+    erroInvestimentos.textContent = "Informe uma taxa de rendimento mensal válida (maior ou igual a zero).";
+    return;
+  }
+  if (!Number.isInteger(periodoMeses) || periodoMeses < 1) {
+    erroInvestimentos.textContent = "O período deve ser um número inteiro de meses maior ou igual a 1.";
+    return;
+  }
+
+  const simulacao = simularInvestimento(investimentoInicial, aporteMensal, taxaMensal, periodoMeses);
+  const totalAportes = aporteMensal * periodoMeses;
+
+  document.getElementById("res-saldo-final").textContent = formatarMoeda(simulacao.saldoFinal);
+  document.getElementById("res-total-investido").textContent = formatarMoeda(simulacao.totalInvestido);
+  document.getElementById("res-rendimento-obtido").textContent = formatarMoeda(simulacao.rendimentoObtido);
+  document.getElementById("res-detalhe-simulacao").innerHTML =
+    `Investimento inicial: ${formatarMoeda(investimentoInicial)}<br />` +
+    `Aportes (${periodoMeses} meses): ${formatarMoeda(totalAportes)}<br />` +
+    `Taxa de rendimento: ${taxaMensal.toFixed(2).replace(".", ",")}% ao mês`;
+});
+
+// d) Divisor de Despesas interativo
+const formAdicionarDespesa = document.getElementById("form-adicionar-despesa");
+const formDividirDespesas = document.getElementById("form-dividir-despesas");
+const listaDespesasEl = document.getElementById("lista-despesas");
+const erroDespesas = document.getElementById("erro-despesas");
+
+function atualizarResumoDespesas() {
+  const total = somarDespesas(despesas);
+  const qtdPessoas = lerCampoNumerico("quantidade-pessoas");
+  const pessoasValidas = Number.isInteger(qtdPessoas) && qtdPessoas > 0;
+  const valorPorPessoa = pessoasValidas ? calcularValorPorPessoa(total, qtdPessoas) : 0;
+
+  document.getElementById("res-total-despesas").textContent = formatarMoeda(total);
+  document.getElementById("res-qtd-pessoas").textContent = pessoasValidas ? String(qtdPessoas) : "0";
+  document.getElementById("res-valor-pessoa").textContent = formatarMoeda(valorPorPessoa);
+
+  const detalhamentoEl = document.getElementById("res-detalhamento-despesas");
+  detalhamentoEl.innerHTML = "";
 
   if (despesas.length === 0) {
-    alert("Nenhuma despesa cadastrada.");
+    detalhamentoEl.innerHTML = "<li>Nenhuma despesa cadastrada.</li>";
     return;
   }
 
-  const pessoasTexto = prompt("Informe a quantidade de pessoas que participarão da divisão:");
-  if (pessoasTexto === null) return;
-  const pessoasLimpo = pessoasTexto.trim();
-  const quantidadePessoas = pessoasLimpo === "" ? NaN : Number(pessoasLimpo);
+  despesas.forEach((item) => {
+    const li = document.createElement("li");
+    li.textContent = `${item.descricao}: ${formatarMoeda(item.valor)}`;
+    detalhamentoEl.appendChild(li);
+  });
+}
 
-  if (!Number.isInteger(quantidadePessoas) || quantidadePessoas <= 0) {
-    alert("Quantidade de pessoas inválida. Deve ser um número inteiro maior que zero.");
+function renderizarListaDespesas() {
+  listaDespesasEl.innerHTML = "";
+
+  if (despesas.length === 0) {
+    listaDespesasEl.innerHTML = '<li class="lista-vazia">Nenhuma despesa adicionada ainda.</li>';
+    atualizarResumoDespesas();
     return;
   }
 
-  const totalDespesas = somarDespesas(despesas);
-  const valorPorPessoa = calcularValorPorPessoa(totalDespesas, quantidadePessoas);
+  despesas.forEach((item, indice) => {
+    const li = document.createElement("li");
 
-  let detalhamento = "";
-  for (let i = 0; i < despesas.length; i++) {
-    detalhamento += `- ${despesas[i].descricao}: R$ ${despesas[i].valor.toFixed(2)}\n`;
-  }
+    const spanDescricao = document.createElement("span");
+    spanDescricao.textContent = item.descricao;
 
-  alert(
-    "=== Divisor de Despesas (Detalhado) ===\n" +
-    `Total das despesas: R$ ${totalDespesas.toFixed(2)}\n` +
-    `Quantidade de pessoas: ${quantidadePessoas}\n` +
-    `Valor por pessoa: R$ ${valorPorPessoa.toFixed(2)}\n\n` +
-    "Detalhamento das despesas:\n" +
-    detalhamento
-  );
+    const spanValor = document.createElement("strong");
+    spanValor.textContent = formatarMoeda(item.valor);
+
+    const btnRemover = document.createElement("button");
+    btnRemover.type = "button";
+    btnRemover.className = "btn-remover";
+    btnRemover.title = "Remover despesa";
+    btnRemover.setAttribute("aria-label", `Remover ${item.descricao}`);
+    btnRemover.textContent = "🗑️";
+    btnRemover.addEventListener("click", () => {
+      despesas.splice(indice, 1);
+      renderizarListaDespesas();
+    });
+
+    li.appendChild(spanDescricao);
+    li.appendChild(spanValor);
+    li.appendChild(btnRemover);
+    listaDespesasEl.appendChild(li);
+  });
+
+  atualizarResumoDespesas();
 }
 
-function iniciarCentralUtilidades() {
-  const opcao = prompt(
-    "CENTRAL DE UTILIDADES\n" +
-    "1 - Calculadora de Descontos\n" +
-    "2 - Calculadora de Parcelas\n" +
-    "3 - Simulador de Investimentos\n" +
-    "4 - Divisor de Despesas\n" +
-    "0 - Sair\n\n" +
-    "Escolha uma opção:"
-  );
+formAdicionarDespesa.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  erroDespesas.textContent = "";
 
-  switch (opcao) {
-    case "1":
-      executarCalculadoraDescontos();
-      break;
-    case "2":
-      executarCalculadoraParcelas();
-      break;
-    case "3":
-      executarSimuladorInvestimentos();
-      break;
-    case "4":
-      executarDivisorDespesas();
-      break;
-    case "0":
-    case null:
-      alert("Encerrando a Central de Utilidades.");
-      break;
-    default:
-      alert("Opção inválida. Tente novamente.");
-      break;
+  const inputDescricao = document.getElementById("descricao-despesa");
+  const inputValor = document.getElementById("valor-despesa");
+
+  const descricao = inputDescricao.value.trim();
+  const valor = lerCampoNumerico("valor-despesa");
+
+  if (descricao === "") {
+    erroDespesas.textContent = "Informe a descrição da despesa.";
+    return;
   }
-}
 
-document.getElementById("btn-menu").addEventListener("click", iniciarCentralUtilidades);
+  if (Number.isNaN(valor) || valor <= 0) {
+    erroDespesas.textContent = "Informe um valor de despesa maior que zero.";
+    return;
+  }
+
+  despesas.push({ descricao, valor });
+  inputDescricao.value = "";
+  inputValor.value = "";
+  inputDescricao.focus();
+
+  renderizarListaDespesas();
+});
+
+formDividirDespesas.addEventListener("submit", (evento) => {
+  evento.preventDefault();
+  erroDespesas.textContent = "";
+
+  const qtdPessoas = lerCampoNumerico("quantidade-pessoas");
+  if (!Number.isInteger(qtdPessoas) || qtdPessoas <= 0) {
+    erroDespesas.textContent = "Informe uma quantidade de pessoas válida (inteiro maior que zero).";
+    return;
+  }
+
+  if (despesas.length === 0) {
+    erroDespesas.textContent = "Adicione pelo menos uma despesa antes de dividir.";
+    return;
+  }
+
+  atualizarResumoDespesas();
+});
